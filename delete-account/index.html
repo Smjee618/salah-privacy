@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Delete Your Account — Salah</title>
+  <meta name="description" content="How to request deletion of your Salah account and associated data. Submit a request and we delete your account and synced data within 14 days." />
+  <meta name="theme-color" content="#0E1B14" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0E1B14;
+      --bg-elevated: #162722;
+      --card: #1B2F29;
+      --border: #27433B;
+      --text: #F2EFE3;
+      --text-dim: #9DB1A8;
+      --accent: #D4A85A;
+      --accent-dim: #A6864A;
+      --green: #5FBE8A;
+      --red: #E07A6A;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.7;
+      font-size: 17px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .wrap {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 0 22px 80px;
+    }
+
+    header {
+      text-align: center;
+      padding: 64px 22px 40px;
+      background:
+        radial-gradient(120% 120% at 50% -10%, rgba(212,168,90,0.14), transparent 60%),
+        var(--bg);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .crescent {
+      font-size: 44px;
+      line-height: 1;
+      color: var(--accent);
+      margin-bottom: 14px;
+      display: block;
+    }
+
+    header h1 {
+      font-size: 32px;
+      margin: 0 0 6px;
+      letter-spacing: -0.5px;
+      font-weight: 700;
+    }
+
+    header .app-name {
+      color: var(--accent);
+      font-family: "Amiri", serif;
+      font-size: 20px;
+      margin: 0;
+      letter-spacing: 0.5px;
+    }
+
+    .intro {
+      margin: 40px 0 8px;
+      font-size: 18px;
+    }
+    .intro strong { color: var(--accent); }
+
+    h2 {
+      font-size: 21px;
+      margin: 40px 0 14px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    h2::before {
+      content: "";
+      width: 4px;
+      height: 22px;
+      border-radius: 4px;
+      background: var(--accent);
+      flex: none;
+    }
+
+    p { margin: 12px 0; }
+    strong { color: var(--text); font-weight: 600; }
+    a { color: var(--accent); }
+
+    ol.steps {
+      counter-reset: step;
+      list-style: none;
+      padding: 0;
+      margin: 18px 0;
+    }
+    ol.steps li {
+      counter-increment: step;
+      position: relative;
+      padding: 4px 0 4px 46px;
+      margin: 14px 0;
+    }
+    ol.steps li::before {
+      content: counter(step);
+      position: absolute;
+      left: 0;
+      top: 2px;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: var(--accent);
+      color: var(--bg);
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 15px;
+    }
+
+    ul {
+      margin: 12px 0;
+      padding-left: 0;
+      list-style: none;
+    }
+    ul li {
+      position: relative;
+      padding-left: 26px;
+      margin: 9px 0;
+    }
+    ul li::before {
+      content: "";
+      position: absolute;
+      left: 6px;
+      top: 12px;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--green);
+    }
+    ul.kept li::before { background: var(--red); }
+
+    .cta {
+      text-align: center;
+      margin: 30px 0;
+    }
+    .cta a {
+      display: inline-block;
+      background: var(--accent);
+      color: var(--bg);
+      font-weight: 700;
+      font-size: 17px;
+      text-decoration: none;
+      padding: 15px 30px;
+      border-radius: 12px;
+      transition: transform .12s ease, background .12s ease;
+    }
+    .cta a:hover { background: #e3ba6f; transform: translateY(-1px); }
+    .cta .sub {
+      display: block;
+      margin-top: 10px;
+      font-size: 14px;
+      color: var(--text-dim);
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px 24px;
+      margin: 22px 0;
+    }
+    .card h2 { margin-top: 4px; }
+
+    .pill-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin: 18px 0;
+    }
+    .pill-grid .card { margin: 0; }
+    .pill-grid h3 {
+      margin: 0 0 8px;
+      font-size: 16px;
+      font-weight: 600;
+    }
+    .pill-grid .deleted h3 { color: var(--green); }
+    .pill-grid .kept-h h3 { color: var(--red); }
+
+    .note {
+      font-size: 15px;
+      color: var(--text-dim);
+      border-left: 3px solid var(--accent-dim);
+      padding: 4px 0 4px 16px;
+      margin: 22px 0;
+    }
+
+    footer {
+      text-align: center;
+      color: var(--text-dim);
+      font-size: 13px;
+      padding-top: 36px;
+      margin-top: 44px;
+      border-top: 1px solid var(--border);
+    }
+    footer a { color: var(--accent); text-decoration: none; }
+    footer a:hover { text-decoration: underline; }
+    footer .dua {
+      font-family: "Amiri", serif;
+      color: var(--accent);
+      font-size: 16px;
+      margin-bottom: 8px;
+    }
+
+    @media (max-width: 560px) {
+      body { font-size: 16px; }
+      header { padding: 48px 18px 32px; }
+      header h1 { font-size: 26px; }
+      h2 { font-size: 19px; }
+      .pill-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <span class="crescent">☾</span>
+    <h1>Delete Your Account</h1>
+    <p class="app-name">Salah — Prayer Companion</p>
+  </header>
+
+  <main class="wrap">
+    <p class="intro">
+      You can request deletion of your <strong>Salah</strong> account and all associated data at any time.
+      This page explains how, what gets removed, and how long it takes — no app login required.
+    </p>
+
+    <h2>How to request deletion</h2>
+    <ol class="steps">
+      <li>Email us at <a href="mailto:smemon618@gmail.com?subject=Delete%20my%20Salah%20account&body=Please%20delete%20my%20Salah%20account%20and%20all%20associated%20data.%0A%0AThe%20email%20I%20signed%20up%20with%3A%20">smemon618@gmail.com</a> from the address you signed up with.</li>
+      <li>Use the subject line <strong>"Delete my Salah account"</strong> and include the email address tied to your account.</li>
+      <li>We verify the request and delete your account and synced data within <strong>14 days</strong>. We'll reply to confirm once it's done.</li>
+    </ol>
+
+    <div class="cta">
+      <a href="mailto:smemon618@gmail.com?subject=Delete%20my%20Salah%20account&body=Please%20delete%20my%20Salah%20account%20and%20all%20associated%20data.%0A%0AThe%20email%20I%20signed%20up%20with%3A%20">Request account deletion</a>
+      <span class="sub">Opens your email app with the request pre-filled.</span>
+    </div>
+
+    <h2>What gets deleted</h2>
+    <div class="pill-grid">
+      <div class="card deleted">
+        <h3>✓ Deleted</h3>
+        <ul>
+          <li>Your account (Firebase Authentication): email and hashed password</li>
+          <li>Cloud-synced data (Firebase Firestore): points balance and synced progress</li>
+        </ul>
+      </div>
+      <div class="card kept-h">
+        <h3>On-device only</h3>
+        <ul class="kept">
+          <li>Prayer logs, streaks, Tasbih counts, journal, reflections, settings, and Haizum chat history live <strong>only on your phone</strong> — they are never on our servers.</li>
+          <li>Remove them instantly by <strong>uninstalling the app</strong>.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Using the app as a guest?</h2>
+      <p style="margin-bottom:0;">
+        If you never signed up with email and password, you don't have an account on our servers — there's nothing
+        for us to delete. Simply <strong>uninstall the app</strong> to remove all data stored on your device.
+      </p>
+    </div>
+
+    <p class="note">
+      <strong>Retention:</strong> Once deletion completes, we do not retain copies of your account or synced data.
+      We may keep minimal records required by law (e.g. for fraud or abuse) only where legally necessary, and never
+      for marketing.
+    </p>
+
+    <footer>
+      <div class="dua">May Allah accept and increase you. 🤲</div>
+      <div>
+        <a href="../">← Privacy Policy</a> &nbsp;·&nbsp;
+        <a href="mailto:smemon618@gmail.com">smemon618@gmail.com</a>
+      </div>
+      <div style="margin-top:8px;">© 2026 Salah — Prayer Companion. All rights reserved.</div>
+    </footer>
+  </main>
+</body>
+</html>
